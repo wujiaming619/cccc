@@ -1,0 +1,13 @@
+int minSubArrayLen(int target, int* nums, int numsSize) {
+    int i=0,j=0,min=INT_MAX,sum=0;
+    while(j<numsSize){        //滑动窗口
+        sum+=nums[j];
+        while(sum>=target){
+            if(j-i+1<min) min=j-i+1;
+            sum-=nums[i++];
+        }
+        j++;
+    }
+    if(min==INT_MAX) return 0;
+    return min;
+}
